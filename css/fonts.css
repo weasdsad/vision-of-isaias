@@ -1,0 +1,9 @@
+/* The letters, carried with the game itself so that it needs nothing from outside.
+   (IM Fell and Libre Caslon Text, both under the SIL Open Font License: see assets/fonts.) */
+
+@font-face { font-family: 'Fell'; src: url('../assets/fonts/IMFellEnglish-Regular.ttf') format('truetype'); font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fell'; src: url('../assets/fonts/IMFellEnglish-Italic.ttf') format('truetype'); font-style: italic; font-display: swap; }
+@font-face { font-family: 'Fell SC'; src: url('../assets/fonts/IMFellEnglishSC-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Fell Canon'; src: url('../assets/fonts/IMFellFrenchCanonSC-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Caslon'; src: url('../assets/fonts/LibreCaslonText-Variable.ttf') format('truetype'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Caslon'; src: url('../assets/fonts/LibreCaslonText-Italic-Variable.ttf') format('truetype'); font-weight: 400 700; font-style: italic; font-display: swap; }

@@ -1,0 +1,17 @@
+{
+  "name": "The Vision of Isaias",
+  "short_name": "Isaias",
+  "description": "A walking game through the Book of Isaias: three prophets, one scroll. Scripture in the Douay-Rheims version; music of the Mass.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#201812",
+  "theme_color": "#201812",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

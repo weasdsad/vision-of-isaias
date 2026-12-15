@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="A walking game through the Book of Isaias: three prophets, one scroll. In English with the Douay-Rheims Bible, in Chinese (中文) with the Union Version; music of the Mass.">
+<meta name="theme-color" content="#201812">
+<title>The Vision of Isaias</title>
+<meta property="og:title" content="The Vision of Isaias">
+<meta property="og:description" content="A walking game through the Book of Isaias: three prophets, one scroll. In English with the Douay-Rheims Bible, in Chinese (中文) with the Union Version; music of the Mass.">
+<meta property="og:type" content="website">
+<!-- standalone: the letters carried with the game, its icons, and what a phone needs to keep it on the home screen -->
+<link rel="stylesheet" href="css/fonts.css">
+<script>
+  /* the home-screen manifest means something only on a web address; a page opened from the disk may not read it */
+  if (/^https?:$/.test(location.protocol)) {
+    var manifest = document.createElement('link'); manifest.rel = 'manifest'; manifest.href = 'manifest.webmanifest';
+    document.head.appendChild(manifest);
+  }
+</script>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Isaias">
+<!-- /standalone -->
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* The language chosen on an earlier visit, or else the visitor's own: the same rule as js/lang.js,
+     needed here already for the words shown before the game has arrived. */
+  var BOOT_ZH = (function () {
+    var saved = null;
+    try { saved = window.localStorage.getItem('vision-of-isaias.lang'); } catch (e) { /* no storage */ }
+    return saved ? saved === 'zh' : /^zh\b/i.test(navigator.language || '');
+  })();
+  if (BOOT_ZH) document.documentElement.lang = 'zh-Hans';
+  /* On a weak signal a part of the game may fail to arrive: say so, rather than stay dark. */
+  window.addEventListener('error', function (e) {
+    var t = e.target, boot = document.getElementById('boot');
+    if (boot && t && t.tagName === 'SCRIPT') boot.textContent = BOOT_ZH
+      ? '游戏有一部分没有传到。请检查网络，然后重新打开页面。'
+      : 'A part of the game did not arrive. Check the connection, and load the page again.';
+  }, true);
+</script>
+</head>
+<body>
+
+<canvas id="map" aria-label="The map. Touch it to walk."></canvas>
+<div id="boot"></div>
+<script>document.getElementById('boot').textContent = BOOT_ZH ? '书卷正在展开……' : 'The scroll is being unrolled…';</script>
+
+<div id="hud">
+  <div class="hud-left">
+    <div id="hud-book"></div>
+    <div id="hud-name"></div>
+    <div id="hud-where"></div>
+  </div>
+  <div id="hud-buttons"></div>
+  <div class="hud-bottom">
+    <div id="hud-playing"></div>
+    <div id="hud-call"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="overlay"></div>
+
+<noscript><p style="position:relative;z-index:2;color:#f3e6c4;padding:2rem;font-family:Georgia,serif">This game needs JavaScript to run. 这个游戏需要启用 JavaScript 才能运行。</p></noscript>
+
+<!-- the data: Scripture in English and in Chinese, maps, story, music -->
+<script src="data/isaias.js"></script>
+<script src="data/extra.js"></script>
+<script src="data/zh/bible.js"></script>
+<script src="data/geo.js"></script>
+<script src="data/places.js"></script>
+<script src="data/city.js"></script>
+<script src="data/music.js"></script>
+<script src="data/strings.js"></script>
+<script src="data/story.js"></script>
+<script src="data/nodes1.js"></script>
+<script src="data/nodes2.js"></script>
+<script src="data/nodes3.js"></script>
+<!-- the same story in Chinese -->
+<script src="data/zh/story.js"></script>
+<script src="data/zh/nodes1a.js"></script>
+<script src="data/zh/nodes1b.js"></script>
+<script src="data/zh/nodes2.js"></script>
+<script src="data/zh/nodes3.js"></script>
+<script src="data/zh/names.js"></script>
+
+<!-- the game -->
+<script src="js/util.js"></script>
+<script src="js/text.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/store.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/ground.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/view.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

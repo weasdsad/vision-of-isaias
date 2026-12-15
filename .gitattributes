@@ -1,0 +1,5 @@
+# text is kept with plain line endings; recordings, letters and pictures are never touched
+* text=auto eol=lf
+*.mp3 binary
+*.ttf binary
+*.png binary

@@ -1,0 +1,9 @@
+# generated: the copy for claude.ai (rebuild with: node tools/build_artifact.js)
+dist/
+
+# editor and system litter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
