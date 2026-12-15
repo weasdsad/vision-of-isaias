@@ -7,8 +7,10 @@ The music is chant and Mass settings.
 
 ## Playing
 
-Double-click `index.html`. It opens in any modern browser and needs no installation and no network.
-Progress is kept in the browser.
+Play it at <https://weasdsad.github.io/vision-of-isaias/>, on a phone or a computer.
+
+Or keep a copy of this folder and double-click `index.html`: it opens in any modern browser and needs no installation and no network.
+Progress is kept in the browser, separately for each of the two.
 
 - Tap or click the map to walk there. Drag to look about; pinch with two fingers, or scroll, to zoom. Arrow keys or W A D also walk.
 - A lamp marks a place where the word waits. Go to it and write the passage.
